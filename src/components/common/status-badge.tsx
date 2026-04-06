@@ -7,7 +7,7 @@ export function StatusBadge({ value }: { value: string }) {
     return <Badge variant="success">{value.replaceAll("_", " ")}</Badge>;
   }
 
-  if (["blocked", "lost", "at_risk"].includes(normalized)) {
+  if (["lost", "at_risk"].includes(normalized)) {
     return <Badge variant="danger">{value.replaceAll("_", " ")}</Badge>;
   }
 

@@ -151,7 +151,7 @@ export async function getTasks(): Promise<Task[]> {
     id: row.id,
     projectId: row.project_id ?? "",
     title: row.title,
-    status: row.status as Task["status"],
+    status: (row.status === "blocked" ? "review" : row.status) as Task["status"],
     priority: row.priority as Task["priority"],
     dueAt: row.due_at ?? new Date().toISOString().slice(0, 10),
     owner: row.assignee_id ?? "Unassigned",

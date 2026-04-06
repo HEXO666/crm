@@ -10,7 +10,7 @@ export type ClientHealth = "strong" | "stable" | "at_risk";
 
 export type ProjectStatus = "planning" | "active" | "review" | "done";
 
-export type TaskStatus = "todo" | "in_progress" | "blocked" | "done";
+export type TaskStatus = "todo" | "in_progress" | "review" | "done";
 
 export type ContentStatus = "backlog" | "drafting" | "scheduled" | "published";
 

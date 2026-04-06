@@ -2,14 +2,8 @@ import { getProjects, getTasks } from "@/lib/data/company";
 import { OpenQuickAddButton } from "@/components/common/open-quick-add-button";
 import { PageShell } from "@/components/layout/page-shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { TaskBoard } from "@/components/projects/task-board";
 import { StatusBadge } from "@/components/common/status-badge";
-
-const taskColumns = [
-  { key: "todo", title: "To do" },
-  { key: "in_progress", title: "In progress" },
-  { key: "blocked", title: "Blocked" },
-  { key: "done", title: "Done" },
-] as const;
 
 export default async function ProjectsPage() {
   const [projects, tasks] = await Promise.all([getProjects(), getTasks()]);
@@ -47,33 +41,7 @@ export default async function ProjectsPage() {
         ))}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-4">
-        {taskColumns.map((column) => (
-          <Card key={column.key}>
-            <CardHeader>
-              <CardTitle>{column.title}</CardTitle>
-              <CardDescription>
-                {tasks.filter((task) => task.status === column.key).length} tasks
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {tasks
-                .filter((task) => task.status === column.key)
-                .map((task) => (
-                  <div key={task.id} className="rounded-[24px] bg-slate-50 p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-medium text-slate-950">{task.title}</p>
-                      <StatusBadge value={task.priority} />
-                    </div>
-                    <p className="mt-2 text-sm text-slate-500">
-                      {task.owner} · due {task.dueAt}
-                    </p>
-                  </div>
-                ))}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <TaskBoard tasks={tasks} />
     </PageShell>
   );
 }

@@ -152,7 +152,7 @@ export const tasks: Task[] = [
     id: "task_3",
     projectId: "project_3",
     title: "Define churn risk scoring logic",
-    status: "blocked",
+    status: "review",
     priority: "high",
     dueAt: "2026-04-08",
     owner: "Salah",
