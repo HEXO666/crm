@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hextech CRM
 
-## Getting Started
+Private founder operating system for a solo agency or automation company, built with Next.js App Router, TypeScript, Tailwind CSS, shadcn-style UI primitives, Supabase, and a secure DeepSeek copilot layer.
 
-First, run the development server:
+## What is included
+
+- Founder-first dashboard with a calm, desktop-oriented workspace shell
+- CRM, clients, projects, tasks, content planning, automation archive, SaaS idea capture, analytics, knowledge, and AI copilot modules
+- Supabase-ready architecture with centralized browser/server/admin clients
+- SQL migrations for auth bootstrapping, workspace multi-tenancy, RLS, storage buckets, triggers, and search helpers
+- DeepSeek server orchestration with a tool-based internal company search
+- Environment-safe setup with future placeholders for Stripe, WhatsApp, and n8n webhook security
+
+## Stack
+
+- Next.js `16.2.2`
+- React `19.2.4`
+- TypeScript
+- Tailwind CSS `v4`
+- Framer Motion
+- TanStack Query
+- React Hook Form + Zod
+- Zustand
+- Supabase SSR + Supabase JS
+- Lucide icons
+- Recharts
+
+## Quick start
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy the environment template and fill it in:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Run checks:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+Required for live integrations:
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_APP_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Legacy key names are still supported as fallback:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `DEEPSEEK_API_KEY`
+- `DEEPSEEK_BASE_URL`
+- `DEEPSEEK_MODEL`
 
-## Deploy on Vercel
+Prepared for future integrations:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `STRIPE_SECRET_KEY`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+- `N8N_WEBHOOK_SECRET`
+- `WHATSAPP_API_KEY`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## App structure
+
+```text
+src/
+  app/
+    (auth)/           Auth pages and server actions
+    (platform)/       Founder OS routes
+    api/              Route handlers for dashboard and AI
+  components/
+    common/           Reusable display pieces
+    copilot/          AI console
+    dashboard/        Live query-backed widgets
+    forms/            RHF + Zod forms
+    layout/           Sidebar, topbar, shell, command palette
+    ui/               shadcn-style design primitives
+  lib/
+    ai/               DeepSeek orchestration and tools
+    data/             Mock preview data and repository helpers
+    supabase/         Typed clients and database types
+    env.ts            Environment parsing and feature readiness
+  providers/          Query client and global UI providers
+  store/              Lightweight Zustand UI state
+supabase/
+  migrations/         SQL schema, policies, triggers, storage
+  functions/          Edge-function-ready copilot example
+  seed.sql            Optional starter data
+```
+
+## Supabase workflow
+
+This repository is structured to work cleanly with Supabase MCP or the Supabase CLI:
+
+1. Add your keys to `.env.local`
+2. Create a Supabase project
+3. Apply [`supabase/migrations/20260406170500_initial_company_os.sql`](./supabase/migrations/20260406170500_initial_company_os.sql)
+4. Optionally apply [`supabase/seed.sql`](./supabase/seed.sql)
+5. Deploy [`supabase/functions/copilot/index.ts`](./supabase/functions/copilot/index.ts) if you want the copilot to run as an Edge Function instead of the bundled Next.js route
+
+### Storage path convention
+
+All private uploads should be stored with the workspace UUID as the first folder segment:
+
+```text
+client-files/<workspace_id>/...
+post-assets/<workspace_id>/...
+template-screenshots/<workspace_id>/...
+knowledge-assets/<workspace_id>/...
+```
+
+That convention is already reflected in the storage policies.
+
+## AI architecture
+
+The app ships with a secure copilot route at [`src/app/api/ai/copilot/route.ts`](./src/app/api/ai/copilot/route.ts).
+
+- `DEEPSEEK_API_KEY` stays server-side
+- the route uses [`src/lib/ai/orchestrator.ts`](./src/lib/ai/orchestrator.ts)
+- tool calls are defined in [`src/lib/ai/tools.ts`](./src/lib/ai/tools.ts)
+- when DeepSeek is not configured, the app falls back to a local company-memory preview response instead of leaking keys or breaking the UI
+
+## Notes
+
+- The UI uses preview data today so the workspace is immediately usable before Supabase is connected.
+- The data model, auth, policies, and route structure are already prepared for real Supabase-backed records.
+- If you want the next step, the natural move is replacing the mock repository helpers with live Supabase queries per module.
