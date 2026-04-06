@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+env.txt
+.env copy.local
+.env copy.local.txt
 
 # vercel
 .vercel

@@ -43,7 +43,7 @@ export async function getLeads(): Promise<Lead[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return leads;
+    return [];
   }
 
   return data.map((row) => ({
@@ -79,7 +79,7 @@ export async function getClients(): Promise<Client[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return clients;
+    return [];
   }
 
   return data.map((row) => ({
@@ -112,7 +112,7 @@ export async function getProjects(): Promise<Project[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return projects;
+    return [];
   }
 
   return data.map((row) => ({
@@ -144,7 +144,7 @@ export async function getTasks(): Promise<Task[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return tasks;
+    return [];
   }
 
   return data.map((row) => ({
@@ -175,7 +175,7 @@ export async function getContentIdeas(): Promise<ContentIdea[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return contentIdeas;
+    return [];
   }
 
   return data.map((row) => ({
@@ -207,7 +207,7 @@ export async function getAutomationTemplates(): Promise<AutomationTemplate[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return automationTemplates;
+    return [];
   }
 
   return data.map((row) => ({
@@ -239,7 +239,7 @@ export async function getSaasIdeas(): Promise<SaasIdea[]> {
     .order("created_at", { ascending: false });
 
   if (!data?.length) {
-    return saasIdeas;
+    return [];
   }
 
   return data.map((row) => ({
@@ -270,7 +270,7 @@ export async function getKnowledgeDocuments(): Promise<KnowledgeDocument[]> {
     .order("updated_at", { ascending: false });
 
   if (!data?.length) {
-    return knowledgeDocuments;
+    return [];
   }
 
   return data.map((row) => ({
