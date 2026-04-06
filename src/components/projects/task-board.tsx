@@ -5,6 +5,7 @@ import { CalendarDays, GripVertical } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { RecordActions } from "@/components/records/record-actions";
 import { StatusBadge } from "@/components/common/status-badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -90,7 +91,7 @@ export function TaskBoard({ tasks }: { tasks: Task[] }) {
           <Card
             key={column.key}
             className={cn(
-              "w-[320px] shrink-0 transition",
+              "w-[280px] shrink-0 transition sm:w-[300px] lg:w-[320px]",
               activeLane === column.key && "ring-2 ring-sky-200",
             )}
             onDragOver={(event) => {
@@ -131,7 +132,7 @@ export function TaskBoard({ tasks }: { tasks: Task[] }) {
                     setDraggedTaskId(null);
                     setActiveLane(null);
                   }}
-                  className="flex items-center gap-3 rounded-[18px] border border-slate-200 bg-slate-50 px-3 py-2"
+                  className="flex items-center gap-2 rounded-[16px] border border-slate-200 bg-slate-50 px-3 py-2"
                 >
                   <GripVertical className="size-4 shrink-0 text-slate-300" />
                   <div className="min-w-0 flex-1">
@@ -141,7 +142,22 @@ export function TaskBoard({ tasks }: { tasks: Task[] }) {
                       <span className="truncate">due {task.dueAt}</span>
                     </div>
                   </div>
-                  <StatusBadge value={task.priority} />
+                  <div className="flex items-center gap-1">
+                    <StatusBadge value={task.priority} />
+                    <RecordActions
+                      entity="task"
+                      record={task}
+                      compact
+                      onUpdated={(updated) =>
+                        setLocalTasks((current) =>
+                          current.map((item) => (item.id === task.id ? (updated as Task) : item)),
+                        )
+                      }
+                      onDeleted={(id) =>
+                        setLocalTasks((current) => current.filter((item) => item.id !== id))
+                      }
+                    />
+                  </div>
                 </div>
               ))}
             </CardContent>

@@ -12,9 +12,11 @@ export type QuickAddEntity =
 
 interface UiState {
   commandOpen: boolean;
+  mobileNavOpen: boolean;
   quickAddOpen: boolean;
   quickAddEntity: QuickAddEntity;
   setCommandOpen: (open: boolean) => void;
+  setMobileNavOpen: (open: boolean) => void;
   openQuickAdd: (entity?: QuickAddEntity) => void;
   setQuickAddOpen: (open: boolean) => void;
   setQuickAddEntity: (entity: QuickAddEntity) => void;
@@ -22,9 +24,11 @@ interface UiState {
 
 export const useUiStore = create<UiState>((set) => ({
   commandOpen: false,
+  mobileNavOpen: false,
   quickAddOpen: false,
   quickAddEntity: "lead",
   setCommandOpen: (commandOpen) => set({ commandOpen }),
+  setMobileNavOpen: (mobileNavOpen) => set({ mobileNavOpen }),
   openQuickAdd: (entity = "lead") =>
     set({
       quickAddOpen: true,

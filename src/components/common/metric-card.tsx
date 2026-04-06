@@ -16,13 +16,13 @@ export function MetricCard({
 }) {
   return (
     <Card className="h-full">
-      <CardContent className="flex h-full flex-col justify-between gap-6 pt-6">
+      <CardContent className="flex h-full flex-col justify-between gap-5 pt-5 sm:pt-6">
         <div className="flex items-center justify-between">
           <p className="text-sm text-slate-500">{label}</p>
           <ArrowUpRight className="size-4 text-slate-400" />
         </div>
-        <div className="space-y-3">
-          <p className="text-3xl font-semibold tracking-tight text-slate-950">{value}</p>
+        <div className="space-y-2.5">
+          <p className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{value}</p>
           <Badge variant={tone}>{detail}</Badge>
         </div>
       </CardContent>

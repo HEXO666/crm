@@ -86,6 +86,7 @@ export async function getClients(): Promise<Client[]> {
     id: row.id,
     name: row.name,
     primaryContact: row.primary_contact_name ?? "Primary contact not set",
+    email: row.primary_contact_email ?? "",
     industry: row.industry ?? "General",
     health: row.health as Client["health"],
     monthlyValue: Number(row.monthly_value ?? 0),
@@ -282,6 +283,7 @@ export async function getKnowledgeDocuments(): Promise<KnowledgeDocument[]> {
     title: row.title,
     category: row.category ?? "General",
     summary: row.summary ?? "No summary saved yet.",
+    content: row.content ?? "",
     tags: row.tags ?? [],
     updatedAt: row.updated_at.slice(0, 10),
   }));

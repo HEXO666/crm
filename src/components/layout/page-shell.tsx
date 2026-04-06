@@ -24,25 +24,25 @@ export function PageShell({
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className={cn("space-y-6", className)}
+      className={cn("space-y-5 md:space-y-6", className)}
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-2">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-1.5">
           {eyebrow ? (
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-600">
               {eyebrow}
             </p>
           ) : null}
-          <div className="space-y-2">
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
+          <div className="space-y-1.5">
+            <h1 className="text-[2rem] font-semibold tracking-tight text-slate-950 sm:text-[2.2rem] lg:text-[2.5rem]">
               {title}
             </h1>
-            <p className="max-w-2xl text-sm leading-7 text-slate-500 md:text-base">
+            <p className="max-w-3xl text-sm leading-6 text-slate-500 md:text-[15px]">
               {description}
             </p>
           </div>
         </div>
-        {action ? <div className="flex items-center gap-3">{action}</div> : null}
+        {action ? <div className="flex flex-wrap items-center gap-2 sm:gap-3">{action}</div> : null}
       </div>
       {children}
     </motion.div>

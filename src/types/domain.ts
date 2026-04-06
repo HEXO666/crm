@@ -37,6 +37,7 @@ export interface Client {
   id: string;
   name: string;
   primaryContact: string;
+  email?: string;
   industry: string;
   health: ClientHealth;
   monthlyValue: number;
@@ -104,6 +105,7 @@ export interface KnowledgeDocument {
   title: string;
   category: string;
   summary: string;
+  content: string;
   tags: string[];
   updatedAt: string;
 }

@@ -27,33 +27,33 @@ export default async function DashboardPage() {
     >
       <SchemaStatusCard />
       <Card className="overflow-hidden bg-slate-950 text-white">
-        <CardContent className="glass-grid relative grid gap-8 px-6 py-8 md:grid-cols-[1.5fr_0.9fr] md:px-8">
-          <div className="space-y-4">
+        <CardContent className="glass-grid relative grid gap-6 px-5 py-6 sm:px-6 sm:py-7 xl:grid-cols-[1.35fr_0.85fr]">
+          <div className="space-y-3.5">
             <Badge variant="info" className="w-fit bg-white/10 text-sky-100 ring-white/10">
               Daily control center
             </Badge>
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">
+            <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-[2rem]">
               {snapshot.dailyFocus.headline}
             </h2>
-            <p className="max-w-xl text-sm leading-7 text-slate-300">
+            <p className="max-w-2xl text-sm leading-6 text-slate-300">
               {snapshot.founderProfile.focus}
             </p>
-            <div className="grid gap-3 pt-2 md:grid-cols-3">
+            <div className="grid gap-3 pt-1 sm:grid-cols-2 xl:grid-cols-3">
               {snapshot.dailyFocus.bigThree.map((item) => (
                 <div
                   key={item}
-                  className="rounded-[26px] border border-white/10 bg-white/6 p-4 text-sm leading-6 text-slate-200"
+                  className="rounded-[22px] border border-white/10 bg-white/6 p-4 text-sm leading-6 text-slate-200"
                 >
                   {item}
                 </div>
               ))}
             </div>
           </div>
-          <div className="rounded-[28px] border border-white/10 bg-white/6 p-5">
+          <div className="rounded-[24px] border border-white/10 bg-white/6 p-4 sm:p-5">
             <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Watchouts</p>
             <div className="mt-4 space-y-3">
               {snapshot.dailyFocus.blockers.map((blocker) => (
-                <div key={blocker} className="rounded-[20px] bg-white/6 p-4 text-sm text-slate-200">
+                <div key={blocker} className="rounded-[18px] bg-white/6 p-4 text-sm text-slate-200">
                   {blocker}
                 </div>
               ))}
@@ -62,7 +62,7 @@ export default async function DashboardPage() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Pipeline value"
           value={formatCurrency(snapshot.metrics.pipelineValue)}
@@ -91,7 +91,7 @@ export default async function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid gap-4 xl:grid-cols-[1.1fr_0.9fr]">
         <Card>
           <CardHeader>
             <CardTitle>Pipeline and next action</CardTitle>
@@ -103,7 +103,7 @@ export default async function DashboardPage() {
             {snapshot.leads.map((lead) => (
               <div
                 key={lead.id}
-                className="flex flex-col gap-4 rounded-[28px] border border-slate-200 bg-slate-50/90 p-5 md:flex-row md:items-center md:justify-between"
+                className="flex flex-col gap-3 rounded-[22px] border border-slate-200 bg-slate-50/90 p-4 sm:p-5 md:flex-row md:items-center md:justify-between"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-3">
@@ -128,7 +128,7 @@ export default async function DashboardPage() {
         <LiveSnapshot />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[0.95fr_1.05fr]">
+      <div className="grid gap-4 xl:grid-cols-[0.92fr_1.08fr]">
         <Card>
           <CardHeader>
             <CardTitle>Delivery focus</CardTitle>
@@ -138,7 +138,7 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {snapshot.projects.map((project) => (
-              <div key={project.id} className="rounded-[28px] border border-slate-200 p-5">
+              <div key={project.id} className="rounded-[22px] border border-slate-200 p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-semibold text-slate-950">{project.name}</p>
@@ -181,7 +181,7 @@ export default async function DashboardPage() {
         <CardContent className="grid gap-4 lg:grid-cols-2">
           <div className="space-y-3">
             {snapshot.contentIdeas.map((idea) => (
-              <div key={idea.id} className="rounded-[24px] bg-slate-50 p-4">
+              <div key={idea.id} className="rounded-[20px] bg-slate-50 p-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-medium text-slate-950">{idea.title}</p>
                   <StatusBadge value={idea.status} />
@@ -192,7 +192,7 @@ export default async function DashboardPage() {
           </div>
           <div className="space-y-3">
             {snapshot.saasIdeas.map((idea) => (
-              <div key={idea.id} className="rounded-[24px] bg-slate-50 p-4">
+              <div key={idea.id} className="rounded-[20px] bg-slate-50 p-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-medium text-slate-950">{idea.title}</p>
                   <StatusBadge value={idea.stage} />
