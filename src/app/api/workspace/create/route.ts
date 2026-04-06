@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import type { Json } from "@/lib/supabase/database.types";
 import { getWorkspaceContext } from "@/lib/workspace";
 
 const leadSchema = z.object({
@@ -65,6 +66,20 @@ const automationSchema = z.object({
     notes: z.string().min(8),
     tags: z.array(z.string()).default([]),
     apps: z.array(z.string()).default([]),
+    workflowJson: z
+      .string()
+      .min(2)
+      .transform((value, ctx) => {
+        try {
+          return JSON.parse(value) as Record<string, unknown>;
+        } catch {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Workflow JSON must be valid JSON.",
+          });
+          return z.NEVER;
+        }
+      }),
   }),
 });
 
@@ -241,6 +256,7 @@ export async function POST(request: Request) {
           notes: input.payload.notes,
           tags: input.payload.tags,
           apps_used: input.payload.apps,
+          workflow_json: input.payload.workflowJson as Json,
           favorite: false,
         })
         .select("id")

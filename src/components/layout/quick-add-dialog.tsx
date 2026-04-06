@@ -235,6 +235,11 @@ export function QuickAddDialog() {
               <AreaField label="Notes" name="notes" placeholder="How the workflow works and when to reuse it" />
               <FormField label="Tags" name="tags" placeholder="hubspot, slack, ai" />
               <FormField label="Apps" name="apps" placeholder="Webhook, Supabase, Slack" />
+              <AreaField
+                label="n8n workflow JSON"
+                name="workflowJson"
+                placeholder='Paste the full n8n workflow JSON here, for example: {"name":"Workflow","nodes":[],"connections":{}}'
+              />
               <Button disabled={mutation.isPending} type="submit">Save automation</Button>
             </form>
           </TabsContent>

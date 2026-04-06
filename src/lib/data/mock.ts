@@ -211,6 +211,15 @@ export const automationTemplates: AutomationTemplate[] = [
     apps: ["Webhook", "OpenAI", "Supabase", "Slack"],
     favorite: true,
     description: "Captures inbound leads, enriches them, scores urgency, and routes by segment.",
+    workflowJson: {
+      name: "Lead Enrichment and Routing",
+      nodes: [
+        { id: "1", name: "Inbound Webhook", type: "n8n-nodes-base.webhook" },
+        { id: "2", name: "Score Lead", type: "n8n-nodes-base.code" },
+        { id: "3", name: "Save to Supabase", type: "n8n-nodes-base.supabase" },
+      ],
+      connections: {},
+    },
   },
   {
     id: "tpl_2",
@@ -221,6 +230,14 @@ export const automationTemplates: AutomationTemplate[] = [
     apps: ["Typeform", "Google Docs", "Gmail", "Supabase"],
     favorite: false,
     description: "Creates folders, summary docs, kickoff tasks, and sends a clean onboarding email.",
+    workflowJson: {
+      name: "Client Onboarding Packet Generator",
+      nodes: [
+        { id: "1", name: "Form Trigger", type: "n8n-nodes-base.typeformTrigger" },
+        { id: "2", name: "Create Docs", type: "n8n-nodes-base.googleDocs" },
+      ],
+      connections: {},
+    },
   },
   {
     id: "tpl_3",
@@ -231,6 +248,14 @@ export const automationTemplates: AutomationTemplate[] = [
     apps: ["Supabase", "DeepSeek", "Buffer"],
     favorite: true,
     description: "Turns one insight into multiple social post drafts with platform-aware formatting.",
+    workflowJson: {
+      name: "Content Repurposing Pipeline",
+      nodes: [
+        { id: "1", name: "Fetch Insight", type: "n8n-nodes-base.supabase" },
+        { id: "2", name: "Draft Variants", type: "n8n-nodes-base.httpRequest" },
+      ],
+      connections: {},
+    },
   },
 ];
 

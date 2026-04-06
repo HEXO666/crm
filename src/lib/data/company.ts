@@ -219,6 +219,10 @@ export async function getAutomationTemplates(): Promise<AutomationTemplate[]> {
     apps: row.apps_used ?? [],
     favorite: row.favorite,
     description: row.notes ?? "No template notes yet.",
+    workflowJson:
+      row.workflow_json && typeof row.workflow_json === "object"
+        ? (row.workflow_json as Record<string, unknown>)
+        : null,
   }));
 }
 

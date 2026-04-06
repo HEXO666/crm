@@ -86,6 +86,7 @@ export interface AutomationTemplate {
   apps: string[];
   favorite: boolean;
   description: string;
+  workflowJson: Record<string, unknown> | null;
 }
 
 export interface SaasIdea {
